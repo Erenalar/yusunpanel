@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light" style="color-scheme: light;"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yosun Panel</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;
+--bg:#000;--surf:#12281c;--line:#1f3d2c;--text:#e8f5ec;--mut:#8fb09b;--g:#3ddc84;--mint:#e3f5e8;--mtext:#123222;--warn:#f5b942;--bad:#ff6b6b;--ctrl:#f0a057}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--text);font-family:Calibri,Arial,sans-serif;line-height:1.4}
+.app{display:grid;grid-template-columns:64px 1fr;min-height:100vh}
+.rail{border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 0;background:#000}
+.rail button{width:40px;height:40px;border-radius:10px;border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--text)}
+.rail button:first-child{background:#1c4a31}
+main{padding:18px;max-width:1180px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;gap:12px;align-items:center}
+.brand .lg{font-size:28px}
+h1{margin:0;font-size:24px;letter-spacing:.5px}
+.sl{color:var(--mut);font-size:13px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px}
+.d{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--g);margin-left:6px}
+.d.warn{background:var(--warn)}.d.bad{background:var(--bad)}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-bottom:14px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px}
+.hero{background:linear-gradient(135deg,#1f6b44,#2f9d63 70%);border-radius:16px;padding:20px;display:flex;gap:18px;align-items:center;color:#fff}
+.shield{font-size:44px;width:84px;height:84px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;flex:none}
+.ht{font-size:20px;font-weight:700}
+.hs{font-size:13px;opacity:.85;margin-bottom:10px}
+.hm{display:flex;gap:26px;flex-wrap:wrap}
+.hm small{display:block;font-size:12px;opacity:.85}.hm b{font-size:18px}
+.ok{color:var(--g)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.hero .ok,.hero .warn,.hero .bad{color:#fff}
+.hero.h-crit .ht{font-size:22px;text-transform:uppercase}
+.hero{position:relative;overflow:hidden}.hero>*{position:relative;z-index:1}
+.hero.h-warn{background:linear-gradient(135deg,#a67c00,#ffd400 70%);color:#1a1400;animation:glowY 1.1s ease-in-out infinite alternate}
+.hero.h-bad{background:linear-gradient(135deg,#6b000e,#ff1744 70%);box-shadow:0 0 0 3px #ff5a6e,0 0 24px #ff1744aa}
+.hero.h-crit{background:linear-gradient(135deg,#6b000e,#ff1744 70%);animation:glowR .45s ease-in-out infinite alternate,flash .7s steps(2,start) infinite}
+@keyframes flash{to{filter:brightness(1.6) saturate(1.3)}}
+.hero.h-warn .ok,.hero.h-warn .warn,.hero.h-warn .bad{color:#1a1400}
+.hero.h-warn .hs,.hero.h-warn small{opacity:.9}
+.hero.h-warn::after,.hero.h-bad::after,.hero.h-crit::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:radial-gradient(circle at 20px 34px,#ffffff55 0 18px,transparent 19px) 0 0/40px 34px repeat-x;animation:wave 1.6s linear infinite;pointer-events:none}
+.hero.h-bad::after{animation-duration:1.2s}.hero.h-crit::after{animation-duration:.6s}
+.d.warn,.d.bad{animation:blink .7s steps(2,start) infinite}
+@keyframes glowY{from{box-shadow:0 0 0 2px #ffe34d,0 0 12px #ffd400,0 0 30px #ffd40066}to{box-shadow:0 0 0 3px #fff176,0 0 34px #ffd400,0 0 80px #ffd400cc}}
+@keyframes glowR{from{box-shadow:0 0 0 2px #ff5a6e,0 0 14px #ff1744,0 0 34px #ff174466}to{box-shadow:0 0 0 3px #ff8a9a,0 0 40px #ff1744,0 0 100px #ff1744dd}}
+@keyframes wave{to{background-position:40px 0}}
+@keyframes blink{to{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.hero,.hero::after,.d{animation:none!important;filter:none!important}}
+.al{display:flex;gap:8px;align-items:flex-start;font-size:14px;background:#0d2318;border-radius:10px;padding:8px 10px;margin-top:8px}
+h2{margin:0 0 4px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.mc{background:var(--mint);color:var(--mtext);border-radius:14px;padding:12px}
+.mh{font-size:13px;display:flex;gap:6px;align-items:center}
+.mv{font-size:28px;font-weight:700;margin:4px 0}
+.mv small{font-size:14px;font-weight:400}
+.mc svg{width:100%;height:30px;display:block}
+.tabs{display:flex;gap:6px;margin:8px 0}
+.tab{border:1px solid var(--line);background:transparent;color:var(--mut);padding:5px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
+.tab.on{background:var(--mint);color:var(--mtext)}
+.lg2{display:flex;gap:14px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.dt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+svg{width:100%;height:auto;display:block}
+.about{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ring{width:110px;height:110px;border-radius:50%;flex:none;background:radial-gradient(circle at 40% 35%,#8fe6a8,#1d7a45 55%,#0b2a1a 100%);box-shadow:0 0 0 6px #0b2a1a,0 0 0 9px var(--g)}
+.about ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.chk label{display:flex;gap:8px;font-size:14px;margin:6px 0;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-size:13px;font-weight:600}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-top:10px}
+label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+input,select,button{font:inherit;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:#0b1f15;color:var(--text)}
+button.pri{background:#2e9e4f;color:#fff;border:0;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--mut);padding:4px 9px;cursor:pointer}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.empty{color:var(--mut);padding:18px 0;text-align:center}
+.ov{position:fixed;inset:0;background:#000000cc;display:grid;place-items:center;z-index:50;padding:16px}.ov[hidden]{display:none}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}}
+@media(max-width:700px){.app{grid-template-columns:1fr}.rail{display:none}main{padding:14px}}
+</style>
+<style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
+<body>
+<div class="app">
+<nav class="rail">
+  <button data-go="ozet" title="Özet">▦</button><button data-go="grafik" title="Grafik">📈</button><button data-go="kayit" title="Kayıtlar">🌡️</button><button data-go="giris" title="Veri girişi">⚙️</button>
+</nav>
+<main>
+  <div class="top">
+    <div class="brand"><span class="lg">🌿</span><div><h1>YOSUN PANEL</h1><div class="sl">Daha temiz bir nefes için · Takım: Limon Tayfa</div></div></div>
+    <div class="pills"><div class="pill" id="alarm"></div><div class="pill">Öğretmen &amp; Öğrenciler</div><button type="button" class="pill" id="fsBtn" style="cursor:pointer;color:var(--text)">⛶ Tam ekran</button><a class="pill" href="https://claude.ai/artifact/4wWmoRw9FdZQvMAedaHg9z" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none">↗ Yeni sekmede aç</a></div>
+  </div>
+
+  <div class="grid2" id="ozet">
+    <div id="hero"></div>
+    <div class="card"><h2>Durum Analizi</h2><div class="sl">Son panelli ölçüme göre otomatik öneriler</div><div id="analysis"></div></div>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="grid2" id="grafik">
+    <div class="card">
+      <h2>Ölçüm Grafikleri</h2>
+      <div class="tabs" id="tabs"></div>
+      <div class="lg2"><span><span class="dt" style="background:var(--g)"></span>Panelli alan</span><span><span class="dt" style="background:var(--ctrl)"></span>Kontrol alanı</span><span id="bandl"></span></div>
+      <div id="chart"></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="card"><h2>Yosun Hakkında</h2>
+        <div class="about"><div class="ring"></div><div><b>Mikroalg (örnek tür: Chlorella vulgaris)</b><ul><li>Işıkta fotosentez yapar: CO₂ → O₂</li><li>Hızlı büyür</li><li>Besin değeri zengindir</li></ul></div></div>
+      </div>
+      <div class="card chk"><h2>Aktif Görevler</h2>
+        <label><input type="checkbox"> Su seviyesini kontrol et</label>
+        <label><input type="checkbox"> Hava pompasını ve LED'leri kontrol et</label>
+        <label><input type="checkbox"> Panelli ve kontrol alanı ölçümünü gir</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="kayit" style="margin-bottom:14px"><h2>Ölçüm Kayıtları</h2><div class="scroll" id="tbl"></div></div>
+
+  <div class="card" id="giris">
+    <div id="lockCard" hidden="">
+      <h2>Manuel Veri Girişi (yalnızca ekip)</h2>
+      <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
+        <input type="password" id="pw" placeholder="Şifre" autocomplete="off" style="flex:1;min-width:160px">
+        <button type="button" class="pri" id="unlockBtn">Aç</button>
+      </div>
+      <div class="note" id="pwNote"></div>
+    </div>
+    <div id="entryCard" hidden="">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Manuel Veri Girişi</h2><button type="button" class="ghost" id="closeBtn">✕ Kapat</button></div>
+      <form id="f">
+        <label>Tarih ve saat (GG.AA.YYYY SS:DD)<input type="text" id="dt" required="" placeholder="28.11.2026 14:30" maxlength="16" inputmode="numeric"></label>
+        <label>Alan<select id="loc"><option value="panel">Panelli alan</option><option value="kontrol">Kontrol alanı</option></select></label>
+        <label>CO₂ (ppm)<input type="number" id="co2" min="0" step="1" required=""></label>
+        <label>Sıcaklık (Kelvin, °C'ye çevrilir)<input type="number" id="temp" step="0.01" min="0" placeholder="örn. 295.15"></label>
+        <label>Su miktarı (litre) · sabit<input type="number" id="water" step="0.1" min="0" placeholder="örn. 2.5"></label>
+        <label>LED aydınlatma<select id="led"><option value="acik">Açık</option><option value="kapali">Kapalı</option></select></label>
+        <label>Alg yoğunluğu (%) · sabit<input type="number" id="alg" step="1" min="0" max="100"></label>
+        <button type="submit" class="pri" id="addBtn">Ekle ve yayınla</button>
+      </form>
+      <div class="note" id="saveNote"></div>
+      <div style="margin-top:12px"><button type="button" class="ghost" id="resetBtn">Tüm bilgileri sıfırla</button></div>
+    </div>
+  </div>
+  <p class="note">Değerler ekip tarafından elle girilmiştir. Hedef CO₂ aralığı 600–800 ppm (proje dosyası). Sistem sağlığı üç değere göre belirlenir: CO₂ (800 ppm ve altı), sıcaklık (18–30 °C) ve LED (açık). Hepsi uygunsa yeşil, 1 uyumsuzlukta sarı, 2 uyumsuzlukta kırmızı, 3 uyumsuzlukta kırmızı ve yanıp söner.</p>
+</main>
+</div>
+
+<div class="ov" id="warn" hidden=""><div style="background:#2a0b0b;border:2px solid #ff4d4d;border-radius:16px;padding:22px;max-width:420px;width:100%;color:#fff"><div id="warnT" style="font-size:20px;font-weight:700;color:#ff6b6b">🚨 SON UYARI: Bu işlem geri alınamaz!</div><p id="warnM" style="margin:12px 0 18px">Silinen veriler geri getirilemez. Gerçekten tüm bilgileri silmek istiyor musunuz? (2/2)</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="warnY" style="background:#d32f2f;color:#fff;border:0;font-weight:700;cursor:pointer">Evet, hepsini sil</button><button type="button" id="warnN" class="ghost">Vazgeç</button></div></div></div>
+<script id="data" type="application/json">{"entries":[],"fixed":{}}</script>
+<script>
+(function(){
+var state=JSON.parse(document.getElementById('data').textContent);
+var artifact=null,canPublish=false,usingLocal=false,unlocked=false,PASS='Ruhi123',LS='yosunpanel-entries',tab='co2',rt=null;
+var RL='Tüm ölçümleri sıfırla (grafik ve tablo)';
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){var n=parseFloat(v);return isNaN(n)?null:n}
+function toC(t){var k=num(t);return k===null?null:k-273.15}
+function val(e,k){return k==='temp'?toC(e.temp):num(e[k])}
+function p2(n){return (n<10?'0':'')+n}
+function toTR(s){var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s);return m?m[3]+'.'+m[2]+'.'+m[1]+' '+m[4]+':'+m[5]:s}
+function fromTR(s){var m=/^\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(\d{1,2}):(\d{2})\s*$/.exec(s);if(!m)return null;var d=+m[1],mo=+m[2],y=+m[3],h=+m[4],mi=+m[5];if(mo<1||mo>12||d<1||h>23||mi>59)return null;if(new Date(y,mo-1,d).getDate()!==d)return null;return y+'-'+p2(mo)+'-'+p2(d)+'T'+p2(h)+':'+p2(mi)}
+function fmt(dt){if(dt instanceof Date)return p2(dt.getDate())+'.'+p2(dt.getMonth()+1)+'.'+dt.getFullYear()+' '+p2(dt.getHours())+':'+p2(dt.getMinutes());return esc(toTR(dt))}
+function sorted(){return state.entries.slice().sort(function(a,b){return new Date(a.dt)-new Date(b.dt)})}
+function by(l){return sorted().filter(function(e){return e.loc===l})}
+function series(k){var a=by('panel');if(!a.length)a=sorted();return a.filter(function(e){return val(e,k)!==null})}
+var M=[{k:'co2',t:'CO₂ Seviyesi',u:'ppm',d:0,i:'☁️'},{k:'temp',t:'Sıcaklık',u:'°C',d:1,i:'🌡️'},{k:'water',t:'Su Miktarı',u:'L',d:1,i:'💧'},{k:'alg',t:'Alg Yoğunluğu',u:'%',d:0,i:'🌿'}];
+var TB=[['co2','CO₂','ppm'],['temp','Sıcaklık','°C']];
+
+function spark(a,k){
+  if(a.length<2)return '<svg viewBox="0 0 100 30"></svg>';
+  var v=a.slice(-12).map(function(e){return val(e,k)}),mn=Math.min.apply(null,v),mx=Math.max.apply(null,v);if(mx===mn)mx=mn+1;
+  var p=v.map(function(x,i){return (i/(v.length-1)*96+2).toFixed(1)+','+(26-(x-mn)/(mx-mn)*22).toFixed(1)}),l=p[p.length-1].split(',');
+  return '<svg viewBox="0 0 100 30"><polyline fill="none" stroke="#2e9e4f" stroke-width="2" points="'+p.join(' ')+'"/><circle cx="'+l[0]+'" cy="'+l[1]+'" r="2.6" fill="#1f7a3a"/></svg>';
+}
+function health(){
+  var a=by('panel'),p=a[a.length-1],c=by('kontrol'),cc=c[c.length-1];
+  var r={cls:'',t:'Veri yok',tag:'',lines:[],p:p};
+  if(!p){r.lines.push(['','ℹ️','Panelli alandan ölçüm girilince analiz görünür.']);return r;}
+  var tc=toC(p.temp),fails=0;
+  if(p.co2<=800){r.lines.push(['ok','✅','CO₂ hedef seviyede (800 ppm ve altı), fotosentez etkili.'])}
+  else if(p.co2<=1000){fails++;r.lines.push(['warn','⚠️','CO₂ hedefin üstünde (800–1000 ppm).'])}
+  else{fails++;r.lines.push(['bad','🚨','CO₂ 1000 ppm üzerinde; panel ve havalandırmayı kontrol edin.'])}
+  if(tc!==null){
+    if(tc<18||tc>30){fails++;r.lines.push(['warn','⚠️','Sıcaklık '+tc.toFixed(1)+' °C: alg için uygun aralığın (≈18–30 °C) dışında.'])}
+    else r.lines.push(['ok','✅','Sıcaklık '+tc.toFixed(1)+' °C: uygun aralıkta.']);
+  }
+  if(p.led==='kapali'){fails++;r.lines.push(['warn','⚠️','LED kapalı: ışık olmadan fotosentez yavaşlar.'])}
+  else if(p.led==='acik')r.lines.push(['ok','✅','LED açık: fotosentez için ışık sağlanıyor.']);
+  r.fails=fails;
+  if(cc){if(cc.co2>p.co2)r.lines.push(['ok','✅','Panelli alan, kontrol alanından '+(cc.co2-p.co2)+' ppm düşük.']);else r.lines.push(['warn','⚠️','Panelli alan kontrol alanından daha düşük değil; ölçümü kontrol edin.'])}
+  if(fails===0){r.cls='ok';r.t='Sağlıklı';r.tag=' (Yeşil)'}
+  else if(fails===1){r.cls='warn';r.t='Dikkat';r.tag=' (Sarı)'}
+  else if(fails===2){r.cls='bad';r.t='Sorunlu';r.tag=' (Kırmızı)'}
+  else{r.cls='bad';r.crit=true;r.t='KRİTİK';r.tag=' (Kırmızı · Yanıp sönüyor)'}
+  r.lines.unshift([r.cls,'📋','Uygun olmayan değer sayısı: '+fails+' / 3 (CO₂, sıcaklık, LED)']);
+  return r;
+}
+function renderTop(){
+  var h=health(),p=h.p;
+  function mv(k,u,d){var v=p?val(p,k):null;return v===null?'–':v.toFixed(d)+' '+u}
+  $('hero').innerHTML='<div class="hero'+(h.cls==='warn'?' h-warn':h.crit?' h-crit':h.cls==='bad'?' h-bad':'')+'"><div class="shield">'+(h.crit?'🚨':h.cls==='bad'?'🚨':h.cls==='warn'?'⚠️':'🛡️')+'</div><div><div class="ht">Sistem Sağlığı: <span class="'+h.cls+'">'+h.t+h.tag+'</span></div><div class="hs">Son panelli ölçüme göre</div>'+
+    '<div class="hm"><div><small>CO₂ Seviyesi</small><b>'+mv('co2','ppm',0)+'</b></div><div><small>Sıcaklık</small><b>'+mv('temp','°C',1)+'</b></div><div><small>Su Miktarı</small><b>'+mv('water','L',1)+'</b></div></div></div></div>';
+  $('analysis').innerHTML=h.lines.map(function(l){return '<div class="al"><span>'+l[1]+'</span><span>'+esc(l[2])+'</span></div>'}).join('');
+  $('alarm').innerHTML='Sistem: '+(h.cls==='ok'?'Normal':h.cls==='warn'?'Dikkat':h.cls==='bad'?'Alarm':'Veri bekleniyor')+'<span class="d '+(h.cls==='ok'?'':h.cls)+'"></span>';
+}
+function ledCard(){var a=sorted().filter(function(e){return e.led==='acik'||e.led==='kapali'}),l=a[a.length-1];
+  return '<div class="mc"><div class="mh"><span>💡</span>LED Aydınlatma</div><div class="mv">'+(l?(l.led==='acik'?'Açık':'Kapalı'):'–')+'</div><div class="mh">'+(l?fmt(l.dt):'Henüz girilmedi')+'</div></div>'}
+function renderCards(){
+  $('cards').innerHTML=M.map(function(m){var a=series(m.k),l=a[a.length-1];
+    return '<div class="mc"><div class="mh"><span>'+m.i+'</span>'+m.t+'</div><div class="mv">'+(l?val(l,m.k).toFixed(m.d)+' <small>'+m.u+'</small>':'–')+'</div>'+spark(a,m.k)+'</div>'}).join('')+ledCard();
+}
+function renderChart(){
+  $('tabs').innerHTML=TB.map(function(t){return '<button class="tab'+(tab===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+' ('+t[2]+')</button>'}).join('');
+  Array.prototype.forEach.call($('tabs').querySelectorAll('button'),function(b){b.onclick=function(){tab=b.getAttribute('data-t');renderChart()}});
+  $('bandl').textContent=tab==='co2'?'Hedef aralık 600–800 ppm':'';
+  var k=tab,e=sorted().filter(function(x){return val(x,k)!==null});
+  if(e.length<2){$('chart').innerHTML='<div class="empty">Bu değer için en az iki ölçüm gerekli.</div>';return}
+  var W=720,H=280,L=46,R=12,T=12,B=30,vs=e.map(function(x){return val(x,k)}),lo=Math.min.apply(null,vs),hi=Math.max.apply(null,vs);
+  if(k==='co2'){lo=Math.min(lo,600);hi=Math.max(hi,800)}
+  var pad=(hi-lo||1)*0.15;lo=Math.floor(lo-pad);hi=Math.ceil(hi+pad);if(lo<0&&k!=='temp')lo=0;
+  var t0=new Date(e[0].dt).getTime(),t1=new Date(e[e.length-1].dt).getTime();if(t1===t0)t1=t0+1;
+  function X(t){return L+(new Date(t).getTime()-t0)/(t1-t0)*(W-L-R)}
+  function Y(v){return T+(1-(v-lo)/(hi-lo))*(H-T-B)}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Ölçüm grafiği">';
+  if(k==='co2')s+='<rect x="'+L+'" y="'+Y(800)+'" width="'+(W-L-R)+'" height="'+(Y(600)-Y(800))+'" fill="#3ddc8422"/>';
+  for(var i=0;i<=4;i++){var v=lo+(hi-lo)*i/4;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#1f3d2c"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="#8fb09b">'+(hi-lo>10?Math.round(v):v.toFixed(1))+'</text>'}
+  [0,.5,1].forEach(function(f){s+='<text x="'+(L+f*(W-L-R))+'" y="'+(H-9)+'" text-anchor="'+(f===0?'start':f===1?'end':'middle')+'" font-size="11" fill="#8fb09b">'+fmt(new Date(t0+(t1-t0)*f))+'</text>'});
+  [['panel','#3ddc84'],['kontrol','#f0a057']].forEach(function(sr){
+    var pts=e.filter(function(x){return x.loc===sr[0]});if(!pts.length)return;
+    var line=pts.map(function(x){return X(x.dt)+','+Y(val(x,k))}).join(' ');
+    if(sr[0]==='panel'&&pts.length>1)s+='<polygon points="'+X(pts[0].dt)+','+Y(lo)+' '+line+' '+X(pts[pts.length-1].dt)+','+Y(lo)+'" fill="#3ddc8433"/>';
+    s+='<polyline fill="none" stroke="'+sr[1]+'" stroke-width="2.5" points="'+line+'"/>';
+    pts.forEach(function(x){s+='<circle cx="'+X(x.dt)+'" cy="'+Y(val(x,k))+'" r="4" fill="'+sr[1]+'"><title>'+val(x,k).toFixed(1)+'</title></circle>'});
+  });
+  $('chart').innerHTML=s+'</svg>';
+}
+function cell(e,k,d){var v=val(e,k);return '<td>'+(v===null?'–':v.toFixed(d))+'</td>'}
+function canEditUI(){return unlocked&&(canPublish||usingLocal)}
+function renderTable(){
+  var e=sorted().reverse();
+  if(!e.length){$('tbl').innerHTML='<div class="empty">Henüz ölçüm girilmedi.</div>';return}
+  var h='<table><thead><tr><th>Tarih</th><th>Alan</th><th>CO₂ (ppm)</th><th>Sıcaklık (°C)</th><th>Su (L)</th><th>LED</th><th>Alg (%)</th>'+(canEditUI()?'<th></th>':'')+'</tr></thead><tbody>';
+  e.forEach(function(x){h+='<tr><td>'+fmt(x.dt)+'</td><td>'+(x.loc==='panel'?'Panelli':'Kontrol')+'</td>'+cell(x,'co2',0)+cell(x,'temp',1)+cell(x,'water',1)+'<td>'+(x.led==='acik'?'Açık':x.led==='kapali'?'Kapalı':'–')+'</td>'+cell(x,'alg',0)+(canEditUI()?'<td><button class="ghost" data-id="'+esc(x.id)+'">Sil</button></td>':'')+'</tr>'});
+  $('tbl').innerHTML=h+'</tbody></table>';
+  Array.prototype.forEach.call($('tbl').querySelectorAll('button[data-id]'),function(b){b.onclick=function(){state.entries=state.entries.filter(function(x){return x.id!==b.getAttribute('data-id')});persist();renderAll()}});
+}
+function renderAll(){renderTop();renderCards();renderChart();renderTable()}
+
+function buildDoc(){
+  var c=document.documentElement.cloneNode(true);
+  c.querySelector('#data').textContent=JSON.stringify(state).replace(/</g,'\\u003c');
+  ['hero','analysis','alarm','cards','tabs','chart','tbl','bandl','saveNote','pwNote'].forEach(function(i){c.querySelector('#'+i).innerHTML=''});
+  c.querySelector('#entryCard').setAttribute('hidden','');c.querySelector('#lockCard').setAttribute('hidden','');
+  return '<!DOCTYPE html>\n'+c.outerHTML;
+}
+var timer=null;
+function persist(){
+  if(usingLocal){try{localStorage.setItem(LS,JSON.stringify(state.entries))}catch(e){}return}
+  clearTimeout(timer);
+  timer=setTimeout(function(){$('saveNote').textContent='Yayınlanıyor…';
+    artifact.publish(buildDoc()).catch(function(err){$('saveNote').textContent='Yayınlanamadı: '+(err&&err.code?err.code:'hata')+'. Kayıt sayfada kalır ama link açanlar görmez.'})},400);
+}
+$('f').onsubmit=function(ev){
+  ev.preventDefault();var iso=fromTR($('dt').value);if(!iso){$('saveNote').textContent='Tarih biçimi GG.AA.YYYY SS:DD olmalı (örn. 28.11.2026 14:30).';return}var co2=parseFloat($('co2').value);if(isNaN(co2))return;
+  state.fixed={water:$('water').value,alg:$('alg').value};
+  state.entries.push({id:'e'+Date.now(),dt:iso,loc:$('loc').value,co2:co2,temp:$('temp').value,water:$('water').value,led:$('led').value,alg:$('alg').value});
+  ['co2','temp'].forEach(function(i){$(i).value=''});
+  renderAll();persist();
+};
+function unlockUI(){unlocked=true;$('lockCard').hidden=true;$('entryCard').hidden=false;renderTable()}
+function tryUnlock(){if($('pw').value===PASS){try{sessionStorage.setItem('yp-u','1')}catch(e){}$('pw').value='';unlockUI()}else{$('pwNote').textContent='Şifre yanlış.'}}
+function autoUnlock(){var ok=false;try{ok=sessionStorage.getItem('yp-u')==='1'}catch(e){}if(ok)unlockUI()}
+$('unlockBtn').onclick=tryUnlock;
+$('closeBtn').onclick=function(){unlocked=false;try{sessionStorage.removeItem('yp-u')}catch(e){}$('entryCard').hidden=true;$('lockCard').hidden=false;$('pwNote').textContent='';renderTable()};
+if(!document.fullscreenEnabled)$('fsBtn').hidden=true;
+$('fsBtn').onclick=function(){var el=document.documentElement;try{if(document.fullscreenElement){document.exitFullscreen()}else if(el.requestFullscreen){el.requestFullscreen().catch(function(){})}}catch(e){}};
+$('pw').onkeydown=function(e){if(e.key==='Enter')tryUnlock()};
+var step=0;
+function closeWarn(){$('warn').hidden=true;step=0}
+function showWarn(){
+  $('warnT').textContent=step===1?'⚠️ DİKKAT: Tüm bilgiler silinecek!':'🚨 SON UYARI: Bu işlem geri alınamaz!';
+  $('warnM').textContent=step===1?'Tüm ölçümler, grafik ve tablo kalıcı olarak silinecek. Devam etmek istiyor musunuz? (1/2)':'Silinen veriler geri getirilemez. Gerçekten tüm bilgileri silmek istiyor musunuz? (2/2)';
+  $('warnY').textContent=step===1?'Evet, devam et':'Evet, hepsini sil';
+  $('warn').hidden=false;
+}
+$('resetBtn').onclick=function(){step=1;showWarn()};
+$('warnN').onclick=closeWarn;
+$('warnY').onclick=function(){if(step===1){step=2;showWarn()}else{state.entries=[];state.fixed={};$('water').value='';$('alg').value='';closeWarn();renderAll();persist()}};
+Array.prototype.forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){var t=$(b.getAttribute('data-go'));if(t)t.scrollIntoView({behavior:'smooth'})}});
+var chks=document.querySelectorAll('.chk input[type=checkbox]');
+state.tasks=state.tasks||[];
+var lt=null;try{lt=JSON.parse(localStorage.getItem('yp-tasks')||'null')}catch(e){}
+var tk=Array.isArray(lt)?lt:state.tasks;
+Array.prototype.forEach.call(chks,function(c,i){c.checked=!!tk[i];c.onchange=function(){
+  state.tasks=Array.prototype.map.call(chks,function(x){return x.checked});
+  try{localStorage.setItem('yp-tasks',JSON.stringify(state.tasks))}catch(e){}
+  if(canPublish)persist();
+}});
+$('dt').value=fmt(new Date());state.fixed=state.fixed||{};$('water').value=state.fixed.water||'';$('alg').value=state.fixed.alg||'';
+renderAll();
+(async function(){
+  try{
+    artifact=await claude.use('artifact');
+    var owner=false;try{var u=await claude.use('user');owner=u?await u.canEdit():false}catch(e){}
+    if(artifact&&owner){canPublish=true;$('lockCard').hidden=false;autoUnlock();$('saveNote').textContent='Her ekleme sayfayı otomatik yayınlar; linki açanlar güncel veriyi görür.';renderTable()}
+    else if(!artifact){throw new Error('no artifact')}
+  }catch(e){
+    usingLocal=true;$('lockCard').hidden=false;autoUnlock();$('saveNote').textContent='Bu görünümde değerler yalnızca bu tarayıcıda saklanır.';
+    try{var sv=JSON.parse(localStorage.getItem(LS)||'null');if(sv&&!state.entries.length){state.entries=sv;renderAll()}}catch(x){}
+  }
+})();
+})();
+</script>
+
+
+</body></html>
